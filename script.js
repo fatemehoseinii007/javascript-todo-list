@@ -20,8 +20,16 @@ btn.addEventListener("click", function () {
   secondData.textContent = input.value;
   secondData.className = "border-2 px-4 py-2";
 
-  list.appendChild(firstData);
-  list.appendChild(secondData);
+let thirdData = document.createElement("td");
+thirdData.textContent = "حذف";
+thirdData.className = "text-center text-red-500 cursor-pointer border-2 px-4 py-2"
+thirdData.addEventListener("click",function(e){
+    e.target.parentElement.remove();
+})
+
+  listChild.appendChild(firstData);
+  listChild.appendChild(secondData);
+  listChild.appendChild(thirdData);
   list.appendChild(listChild);
   input.value = "";
 });
