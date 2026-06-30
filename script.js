@@ -1,6 +1,10 @@
 let btn = document.getElementById("button");
 let input = document.getElementById("input");
 let list = document.getElementById("list");
+let mainTable = document.getElementById("table");
+let firstBtn = document.getElementById("firstBtn");
+let secondBtn = document.getElementById("secondBtn");
+let thirdBtn = document.getElementById("thirdBtn");
 taskId = 0;
 
 btn.addEventListener("click", function () {
@@ -35,14 +39,14 @@ btn.addEventListener("click", function () {
   checkBox.addEventListener("change", function () {
     if (this.checked) {
       secondData.className =
-        "text-center border-2 px-4 py-2 text-gray-500 line-through";
+        "text-center border-2 px-4 py-2 text-gray-300 border-black line-through";
     } else {
       secondData.className = "text-center border-2 px-4 py-2 text-black none";
     }
   });
 
   let forthData = document.createElement("td");
-  forthData.className = "text-center border-black border-2 px-4 py-2";
+  forthData.className = "text-center border-2 px-4 py-2";
   forthData.appendChild(checkBox);
 
   listChild.appendChild(firstData);
@@ -51,4 +55,33 @@ btn.addEventListener("click", function () {
   listChild.appendChild(forthData);
   list.appendChild(listChild);
   input.value = "";
+});
+
+firstBtn.addEventListener("click", function () {
+  let allRows = list.querySelectorAll("tr");
+  let hasCompletedTask = false;
+
+  allRows.forEach((row) => {
+    row.style.display = "";
+  });
+});
+
+secondBtn.addEventListener("click", function () {
+  let allRows = list.querySelectorAll("tr");
+  let hasCompletedTask = false;
+
+  allRows.forEach((row) => {
+    let checkBox = row.querySelector('input[type = "checkbox"]');
+    if (checkBox && checkBox.checked) {
+      hasCompletedTask = true;
+      row.style.display = "";
+    } else {
+      row.style.display = "none";
+    }
+  });
+
+  if (!hasCompletedTask) {
+    alert("هیچ تسک انجام شده ای وجود ندارد!!");
+    return;
+  }
 });
