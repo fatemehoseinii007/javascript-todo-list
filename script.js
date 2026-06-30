@@ -85,3 +85,24 @@ secondBtn.addEventListener("click", function () {
     return;
   }
 });
+
+thirdBtn.addEventListener("click", function () {
+  let allRows = list.querySelectorAll("tr");
+  let hasCompletedTask = true;
+
+  allRows.forEach((row) => {
+    let checkBox = row.querySelector('input[type = "checkbox"]');
+    if (checkBox && checkBox.checked) {
+      row.style.display = "none";
+    } else {
+      hasCompletedTask = false;
+      row.style.display = "";
+    }
+  });
+
+  if (hasCompletedTask) {
+    alert("تسک انجام نشده ای وجود ندارد!!");
+    return;
+  }
+});
+
