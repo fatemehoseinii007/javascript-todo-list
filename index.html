@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,11 +7,11 @@
     <link href="./css/output.css" rel="stylesheet">
 </head>
 <body>
-    <div class="ml-2 mt-4">
+    <div class="mr-10 mt-4">
         <input id="input" placeholder="inter your task!" class="border-2 p-1 rounded-md"></input>
-        <button id="button" class="border-2 px-3 py-1 rounded-md ">Add</button>
+        <button id="button" class="border-2 px-3 py-1 rounded-md cursor-pointer">Add</button>
     </div>
-    <div class="mt-2">
+    <div class="mt-2 mr-10">
         <button id="firstBtn" class="border-2 rounded-sm px-2.5 py-1 ml-2.5 mb-5 cursor-pointer shadow-md">همه</button>
         <button id="secondBtn" class="border-2 rounded-sm px-2.5 py-1 ml-2.5 mb-5 cursor-pointer shadow-md">انجام شده</button>
         <button id="thirdBtn" class="border-2 rounded-sm px-2.5 py-1 ml-2.5 mb-5 cursor-pointer shadow-md">انجام نشده</button>
@@ -29,6 +29,12 @@
 
         </tbody>
     </table>
+
+    <div class="mr-6 mt-16">
+        <div id="allTaskCounter" class="bold rtl">همه ی تسک ها :</div>
+        <div id="doneTaskCounter" class="bold rtl">تسک های انجام شده :</div>
+        <div id="pendingTaskCounter" class="bold rtl">تسک های انجام نشده : </div>
+    </div>
 </body>
 <script src="./script.js"></script>
 </html>

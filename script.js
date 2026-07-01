@@ -5,6 +5,9 @@ let mainTable = document.getElementById("table");
 let firstBtn = document.getElementById("firstBtn");
 let secondBtn = document.getElementById("secondBtn");
 let thirdBtn = document.getElementById("thirdBtn");
+let allTaskCounter = document.getElementById("allTaskCounter");
+let doneTaskCounter = document.getElementById("doneTaskCounter");
+let pendingTaskCounter = document.getElementById("pendingTaskCounter");
 taskId = 0;
 
 btn.addEventListener("click", function () {
@@ -30,6 +33,7 @@ btn.addEventListener("click", function () {
     "text-center text-red-500 cursor-pointer border-black border-2 px-4 py-2";
   thirdData.addEventListener("click", function (e) {
     e.target.parentElement.remove();
+    updateCounter();
   });
 
   let checkBox = document.createElement("input");
@@ -43,6 +47,7 @@ btn.addEventListener("click", function () {
     } else {
       secondData.className = "text-center border-2 px-4 py-2 text-black none";
     }
+    updateCounter();
   });
 
   let forthData = document.createElement("td");
@@ -54,6 +59,7 @@ btn.addEventListener("click", function () {
   listChild.appendChild(thirdData);
   listChild.appendChild(forthData);
   list.appendChild(listChild);
+  updateCounter();
   input.value = "";
 });
 
@@ -106,3 +112,20 @@ thirdBtn.addEventListener("click", function () {
   }
 });
 
+function updateCounter() {
+  let allRows = list.querySelectorAll("tr");
+  let total = allRows.length;
+  done = 0;
+
+  allTaskCounter.innerHTML = " همه تسک ها: " + allRows.length;
+  allRows.forEach((row) => {
+    let checkBox = row.querySelector("input[type = 'checkbox']");
+    if (checkBox && checkBox.checked) {
+      done++;
+    }
+  });
+
+  let pending = total - done;
+  doneTaskCounter.innerHTML =  "تسک های انجام شده:" + done ;
+  pendingTaskCounter.innerHTML = "تسک های انجام نشده:" + pending;
+}
