@@ -50,14 +50,50 @@ btn.addEventListener("click", function () {
     updateCounter();
   });
 
+  let fifthData = document.createElement("td");
+  fifthData.className = "text-center border-2 px-4 py-2";
+  fifthData.appendChild(checkBox);
+
   let forthData = document.createElement("td");
-  forthData.className = "text-center border-2 px-4 py-2";
-  forthData.appendChild(checkBox);
+  forthData.textContent = "ویرایش";
+  forthData.className = "border-2 text-center px-4 py-2 cursor-pointer";
+
+  let oldText = "";
+  forthData.addEventListener("click", function () {
+    oldText = secondData.textContent;
+    secondData.contentEditable = "true";
+    secondData.focus();
+    secondData.className =
+      "text-center border-2 px-4 py-2 bg-gray-300 outline-none";
+  });
+
+  secondData.addEventListener("blur", function () {
+    if (secondData.textContent.trim() === "") {
+      alert("you must enter something!");
+      
+      secondData.textContent = oldText;
+      secondData.className = "text-center border-2 px-4 py-2 bg-transparent outline-none";
+    }
+    secondData.contentEditable = "false";
+    secondData.className =
+    "text-center border-black px-4 py-2 bg-transparent outline-none";
+    if(checkBox.checked){
+      secondData.classList.add("line-through" ,"text-gray-300")
+    } 
+  });
+
+  secondData.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      this.blur();
+    }
+  });
 
   listChild.appendChild(firstData);
   listChild.appendChild(secondData);
   listChild.appendChild(thirdData);
   listChild.appendChild(forthData);
+  listChild.appendChild(fifthData);
   list.appendChild(listChild);
   updateCounter();
   input.value = "";
@@ -126,6 +162,6 @@ function updateCounter() {
   });
 
   let pending = total - done;
-  doneTaskCounter.innerHTML =  "تسک های انجام شده:" + done ;
+  doneTaskCounter.innerHTML = "تسک های انجام شده:" + done;
   pendingTaskCounter.innerHTML = "تسک های انجام نشده:" + pending;
 }
