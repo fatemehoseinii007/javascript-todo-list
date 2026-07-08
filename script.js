@@ -9,6 +9,7 @@ let allTaskCounter = document.getElementById("allTaskCounter");
 let doneTaskCounter = document.getElementById("doneTaskCounter");
 let pendingTaskCounter = document.getElementById("pendingTaskCounter");
 taskId = 0;
+let tasks = [];
 
 btn.addEventListener("click", function () {
   if (input.value.trim() === "") {
@@ -16,15 +17,23 @@ btn.addEventListener("click", function () {
     return;
   }
   taskId++;
+
+  let info = {
+    id: taskId,
+    text: input.value,
+    complete: false,
+  };
+  tasks.push(info);
+
   let listChild = document.createElement("tr");
   listChild.setAttribute("id", taskId);
 
   let firstData = document.createElement("td");
-  firstData.textContent = taskId;
+  firstData.textContent = info.id;
   firstData.className = "border-2 px-4 py-2";
 
   let secondData = document.createElement("td");
-  secondData.textContent = input.value;
+  secondData.textContent = info.text;
   secondData.className = "text-center border-2 px-4 py-2";
 
   let thirdData = document.createElement("td");
@@ -41,6 +50,7 @@ btn.addEventListener("click", function () {
   checkBox.className = "w-4 h-4 mt-2 cursor-pointer";
 
   checkBox.addEventListener("change", function () {
+    info.complete = this.checked;
     if (this.checked) {
       secondData.className =
         "text-center border-2 px-4 py-2 text-gray-300 border-black line-through";
@@ -60,7 +70,7 @@ btn.addEventListener("click", function () {
 
   let oldText = "";
   forthData.addEventListener("click", function () {
-    oldText = secondData.textContent;
+    oldText = info.text;
     secondData.contentEditable = "true";
     secondData.focus();
     secondData.className =
@@ -70,16 +80,17 @@ btn.addEventListener("click", function () {
   secondData.addEventListener("blur", function () {
     if (secondData.textContent.trim() === "") {
       alert("you must enter something!");
-      
+
       secondData.textContent = oldText;
-      secondData.className = "text-center border-2 px-4 py-2 bg-transparent outline-none";
+      secondData.className =
+        "text-center border-2 px-4 py-2 bg-transparent outline-none";
     }
     secondData.contentEditable = "false";
     secondData.className =
-    "text-center border-black px-4 py-2 bg-transparent outline-none";
-    if(checkBox.checked){
-      secondData.classList.add("line-through" ,"text-gray-300")
-    } 
+      "text-center border-black px-4 py-2 bg-transparent outline-none";
+    if (checkBox.checked) {
+      secondData.classList.add("line-through", "text-gray-300");
+    }
   });
 
   secondData.addEventListener("keydown", function (e) {
