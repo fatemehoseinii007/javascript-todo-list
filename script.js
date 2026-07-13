@@ -11,23 +11,9 @@ let pendingTaskCounter = document.getElementById("pendingTaskCounter");
 taskId = 0;
 let tasks = [];
 
-btn.addEventListener("click", function () {
-  if (input.value.trim() === "") {
-    alert("please inter something!");
-    return;
-  }
-  taskId++;
-
-  let info = {
-    id: taskId,
-    text: input.value,
-    complete: false,
-  };
-  tasks.push(info);
-
+function tableCreater(info) {
   let listChild = document.createElement("tr");
-  listChild.setAttribute("id", taskId);
-
+  listChild.setAttribute("id", info.id);
   let firstData = document.createElement("td");
   firstData.textContent = info.id;
   firstData.className = "border-2 px-4 py-2";
@@ -41,8 +27,11 @@ btn.addEventListener("click", function () {
   thirdData.className =
     "text-center text-red-500 cursor-pointer border-black border-2 px-4 py-2";
   thirdData.addEventListener("click", function (e) {
+    let targetId = Number(e.target.parentElement.id);
+    tasks = tasks.filter((task) => task.id !== targetId);
     e.target.parentElement.remove();
     updateCounter();
+    changeItem();
   });
 
   let checkBox = document.createElement("input");
@@ -52,14 +41,20 @@ btn.addEventListener("click", function () {
   checkBox.addEventListener("change", function () {
     info.complete = this.checked;
     if (this.checked) {
+      info.complete = true;
       secondData.className =
         "text-center border-2 px-4 py-2 text-gray-300 border-black line-through";
     } else {
       secondData.className = "text-center border-2 px-4 py-2 text-black none";
     }
     updateCounter();
+    changeItem();
   });
 
+  if (info.complete) {
+    checkBox.checked = info.complete;
+    secondData.classList.add("line-through", "text-gray-300", "border-black");
+  }
   let fifthData = document.createElement("td");
   fifthData.className = "text-center border-2 px-4 py-2";
   fifthData.appendChild(checkBox);
@@ -80,17 +75,22 @@ btn.addEventListener("click", function () {
   secondData.addEventListener("blur", function () {
     if (secondData.textContent.trim() === "") {
       alert("you must enter something!");
-
       secondData.textContent = oldText;
       secondData.className =
         "text-center border-2 px-4 py-2 bg-transparent outline-none";
     }
-    secondData.contentEditable = "false";
-    secondData.className =
-      "text-center border-black px-4 py-2 bg-transparent outline-none";
     if (checkBox.checked) {
       secondData.classList.add("line-through", "text-gray-300");
     }
+    info.text = secondData.textContent;
+    secondData.contentEditable = "false";
+    secondData.className =
+      "text-center border-black px-4 py-2 bg-transparent outline-none";
+    if (info.complete) {
+      checkBox.checked = info.complete;
+      secondData.classList.add("line-through", "text-gray-300", "border-black");
+    }
+    changeItem();
   });
 
   secondData.addEventListener("keydown", function (e) {
@@ -107,7 +107,42 @@ btn.addEventListener("click", function () {
   listChild.appendChild(fifthData);
   list.appendChild(listChild);
   updateCounter();
+}
+
+window.addEventListener("load", function () {
+  let data = localStorage.getItem("tasks");
+  if (data) {
+    tasks = JSON.parse(data);
+  }
+  tasks.forEach(function (info) {
+    tableCreater(info);
+  });
+});
+
+function changeItem() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+btn.addEventListener("click", function () {
+  if (input.value.trim() === "") {
+    alert("please inter something!");
+    return;
+  }
+  for (let i = 0; i < tasks.length; i++) {
+    if (tasks[i].id > taskId) {
+      taskId = tasks[i].id;
+    }
+  }
+  taskId++;
+  let info = {
+    id: taskId,
+    text: input.value,
+    complete: false,
+  };
   input.value = "";
+  tasks.push(info);
+  changeItem();
+  tableCreater(info);
 });
 
 firstBtn.addEventListener("click", function () {
