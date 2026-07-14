@@ -11,11 +11,11 @@ let pendingTaskCounter = document.getElementById("pendingTaskCounter");
 taskId = 0;
 let tasks = [];
 
-function tableCreater(info) {
+function tableCreater(info, index) {
   let listChild = document.createElement("tr");
   listChild.setAttribute("id", info.id);
   let firstData = document.createElement("td");
-  firstData.textContent = info.id;
+  firstData.textContent = index + 1;
   firstData.className = "border-2 px-4 py-2";
 
   let secondData = document.createElement("td");
@@ -31,6 +31,7 @@ function tableCreater(info) {
     tasks = tasks.filter((task) => task.id !== targetId);
     e.target.parentElement.remove();
     updateCounter();
+    renumberRows();
     changeItem();
   });
 
@@ -88,7 +89,7 @@ function tableCreater(info) {
       "text-center border-black px-4 py-2 bg-transparent outline-none";
     if (info.complete) {
       checkBox.checked = info.complete;
-      secondData.classList.add("line-through", "text-gray-300", "border-black");
+      secondData.classList.add("line-through", "text-gray-300", "border-2");
     }
     changeItem();
   });
@@ -114,8 +115,8 @@ window.addEventListener("load", function () {
   if (data) {
     tasks = JSON.parse(data);
   }
-  tasks.forEach(function (info) {
-    tableCreater(info);
+  tasks.forEach(function (info, index) {
+    tableCreater(info, index);
   });
 });
 
@@ -123,6 +124,12 @@ function changeItem() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
+function renumberRows() {
+  let allRows = list.querySelectorAll("tr");
+  allRows.forEach(function (row, index) {
+    row.children[0].textContent = index + 1;
+  });
+}
 btn.addEventListener("click", function () {
   if (input.value.trim() === "") {
     alert("please inter something!");
@@ -142,7 +149,7 @@ btn.addEventListener("click", function () {
   input.value = "";
   tasks.push(info);
   changeItem();
-  tableCreater(info);
+  tableCreater(info, tasks.length - 1);
 });
 
 firstBtn.addEventListener("click", function () {
