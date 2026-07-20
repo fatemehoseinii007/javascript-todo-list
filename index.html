@@ -1,45 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ToDoList</title>
-    <link href="./css/output.css" rel="stylesheet">
-</head>
-<body>
+    <link href="./css/output.css" rel="stylesheet" />
+  </head>
+  <body>
     <div class="mr-10 mt-4">
-        <input id="input" placeholder="inter your task!" class="border-2 p-1 rounded-md"></input>
-        <button id="button" class="border-2 px-3 py-1 rounded-md cursor-pointer">Add</button>
+      <input
+        id="input"
+        placeholder="inter your task!"
+        class="border-2 p-1 rounded-md"
+      />
+      <button id="button" class="border-2 px-3 py-1 rounded-md cursor-pointer">
+        Add
+      </button>
     </div>
     <div class="mt-2 mr-10">
-        <button id="firstBtn" class="border-2 rounded-sm px-2.5 py-1 ml-2.5 mb-5 cursor-pointer shadow-md">همه</button>
-        <button id="secondBtn" class="border-2 rounded-sm px-2.5 py-1 ml-2.5 mb-5 cursor-pointer shadow-md">انجام شده</button>
-        <button id="thirdBtn" class="border-2 rounded-sm px-2.5 py-1 ml-2.5 mb-5 cursor-pointer shadow-md">انجام نشده</button>
+      <button
+        id="firstBtn"
+        class="border-2 rounded-sm px-2.5 py-1 ml-2.5 mb-5 cursor-pointer shadow-md"
+      >
+        همه
+      </button>
+      <button
+        id="secondBtn"
+        class="border-2 rounded-sm px-2.5 py-1 ml-2.5 mb-5 cursor-pointer shadow-md"
+      >
+        انجام شده
+      </button>
+      <button
+        id="thirdBtn"
+        class="border-2 rounded-sm px-2.5 py-1 ml-2.5 mb-5 cursor-pointer shadow-md"
+      >
+        انجام نشده
+      </button>
     </div>
-    <div class="rounded-md inline mr-6 mt-3 py-2 px-4 border-2 cursor-pointer" id="search">
-        <input type="text" placeholder="جستجو کنید..." class="outline-none" id="searchBox">
-        <span class="p-3">🔍</span>
+    <div
+      class="rounded-md inline mr-6 mt-3 py-2 px-4 border-2 cursor-pointer"
+      id="search"
+    >
+      <input
+        type="text"
+        placeholder="جستجو کنید..."
+        class="outline-none"
+        id="searchBox"
+      />
+      <span class="p-3">🔍</span>
     </div>
     <table id="table" class="m-3 mt-30 border-4 border-collapse">
-        <thead>
-            <tr>
-                <td  class="border-2 px-4 py-2 font-bold">شمارشگر</td>
-                <td  class="border-2 px-4 py-2 font-bold">تسک</td>
-                <td class="border-2 px-4 py-2 font-bold">عملیات</td>
-                <td class="border-2 px-4 py-2 font-bold">عملیات</td>
-                <td class="border-2 px-4 py-2 font-bold">وضعیت</td>
-            </tr>
-        </thead>
-        <tbody id="list">
-
-        </tbody>
+      <thead>
+        <tr>
+          <td class="border-2 px-4 py-2 font-bold">شمارشگر</td>
+          <td class="border-2 px-4 py-2 font-bold">تسک</td>
+          <td class="border-2 px-4 py-2 font-bold">عملیات</td>
+          <td class="border-2 px-4 py-2 font-bold">عملیات</td>
+          <td class="border-2 px-4 py-2 font-bold">وضعیت</td>
+        </tr>
+      </thead>
+      <tbody id="list"></tbody>
     </table>
 
     <div class="mr-6 mt-16">
-        <div id="allTaskCounter" class="bold rtl">همه ی تسک ها :</div>
-        <div id="doneTaskCounter" class="bold rtl">تسک های انجام شده :</div>
-        <div id="pendingTaskCounter" class="bold rtl">تسک های انجام نشده : </div>
+      <div id="allTaskCounter" class="bold rtl">همه ی تسک ها :</div>
+      <div id="doneTaskCounter" class="bold rtl">تسک های انجام شده :</div>
+      <div id="pendingTaskCounter" class="bold rtl">تسک های انجام نشده :</div>
     </div>
-</body>
-<script src="./script.js"></script>
+
+    <div
+      id="modal"
+      class="fixed inset-0 backdrop-blur-sm bg-black/40 flex justify-center items-center"
+    >
+      <div
+        class="flex flex-col justify-center items-center w-full max-w-md bg-white shadow-black shadow-2xl rounded-md py-7"
+      >
+        <h2 class="text-center font-bold">اولویت بندی تسک ها</h2>
+
+        <select id="priority">
+          <option>🟢خیلی مهم</option>
+          <option selected>🔵معمولی</option>
+          <option>🔴بی اهمیت</option>
+        </select>
+        <div class="flex flex-row gap-7 mt-10">
+          <button class="font-bold border-2 border-green-700 bg-green-400 px-8 py-2 rounded-3xl">ثبت</button>
+          <button class="font-bold border-2 border-red-400 bg-red-300 px-8 py-2 rounded-3xl">لغو</button>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="./script.js"></script>
 </html>
