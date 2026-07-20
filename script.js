@@ -8,6 +8,8 @@ let thirdBtn = document.getElementById("thirdBtn");
 let allTaskCounter = document.getElementById("allTaskCounter");
 let doneTaskCounter = document.getElementById("doneTaskCounter");
 let pendingTaskCounter = document.getElementById("pendingTaskCounter");
+let searchBox = document.getElementById("searchBox");
+let search = document.getElementById("search");
 taskId = 0;
 let tasks = [];
 
@@ -152,6 +154,12 @@ btn.addEventListener("click", function () {
   tableCreater(info, tasks.length - 1);
 });
 
+input.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") {
+    btn.click();
+  }
+});
+
 firstBtn.addEventListener("click", function () {
   let allRows = list.querySelectorAll("tr");
   let hasCompletedTask = false;
@@ -204,7 +212,7 @@ thirdBtn.addEventListener("click", function () {
 function updateCounter() {
   let allRows = list.querySelectorAll("tr");
   let total = allRows.length;
-  done = 0;
+  let done = 0;
 
   allTaskCounter.innerHTML = " همه تسک ها: " + allRows.length;
   allRows.forEach((row) => {
@@ -217,4 +225,19 @@ function updateCounter() {
   let pending = total - done;
   doneTaskCounter.innerHTML = "تسک های انجام شده:" + done;
   pendingTaskCounter.innerHTML = "تسک های انجام نشده:" + pending;
+}
+
+search.onclick = () => {
+  searchBox.focus();
+};
+searchBox.addEventListener("input", searchPart);
+function searchPart() {
+  tasks.forEach((task) => {
+    let selectedTask = document.getElementById(task.id);
+    if (task.text.toLowerCase().includes(searchBox.value.toLowerCase())) {
+      selectedTask.style.display = "";
+    } else {
+      selectedTask.style.display = "none";
+    }
+  });
 }
