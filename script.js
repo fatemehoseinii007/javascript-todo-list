@@ -10,8 +10,13 @@ let doneTaskCounter = document.getElementById("doneTaskCounter");
 let pendingTaskCounter = document.getElementById("pendingTaskCounter");
 let searchBox = document.getElementById("searchBox");
 let search = document.getElementById("search");
+let modal = document.getElementById("modal");
+let priority = document.getElementById("priority");
+let save = document.getElementById("save");
+let cancle = document.getElementById("cancle");
 taskId = 0;
 let tasks = [];
+let selectData = null;
 
 function tableCreater(info, index) {
   let listChild = document.createElement("tr");
@@ -42,7 +47,6 @@ function tableCreater(info, index) {
   checkBox.className = "w-4 h-4 mt-2 cursor-pointer";
 
   checkBox.addEventListener("change", function () {
-    info.complete = this.checked;
     if (this.checked) {
       info.complete = true;
       secondData.className =
@@ -103,11 +107,25 @@ function tableCreater(info, index) {
     }
   });
 
+let sixData = document.createElement("td");
+if(info.taskPriority){
+  sixData.textContent = info.taskPriority;
+}else{
+  sixData.textContent = "انتخاب اولویت"
+}
+sixData.className = "border-2 text-center px-4 py-2 cursor-pointer underline underline-offset-5";
+sixData.addEventListener("click", function(){
+  modal.classList.add("flex");
+  modal.classList.remove("hidden");
+  selectData = info;
+});
+
   listChild.appendChild(firstData);
   listChild.appendChild(secondData);
   listChild.appendChild(thirdData);
   listChild.appendChild(forthData);
   listChild.appendChild(fifthData);
+  listChild.appendChild(sixData);
   list.appendChild(listChild);
   updateCounter();
 }
@@ -147,6 +165,7 @@ btn.addEventListener("click", function () {
     id: taskId,
     text: input.value,
     complete: false,
+    taskPriority: null,
   };
   input.value = "";
   tasks.push(info);
@@ -162,7 +181,6 @@ input.addEventListener("keydown", function (e) {
 
 firstBtn.addEventListener("click", function () {
   let allRows = list.querySelectorAll("tr");
-  let hasCompletedTask = false;
 
   allRows.forEach((row) => {
     row.style.display = "";
@@ -242,3 +260,14 @@ function searchPart() {
   });
 }
 
+cancle.addEventListener("click", function(){
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+})
+
+save.addEventListener("click", function(){
+  selectData.taskPriority = priority.value;
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  changeItem();
+})

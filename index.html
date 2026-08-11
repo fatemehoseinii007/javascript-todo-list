@@ -53,10 +53,11 @@
       <thead>
         <tr>
           <td class="border-2 px-4 py-2 font-bold">شمارشگر</td>
-          <td class="border-2 px-4 py-2 font-bold">تسک</td>
+          <td class="border-2 px-4 py-2 font-bold text-center">تسک</td>
           <td class="border-2 px-4 py-2 font-bold">عملیات</td>
           <td class="border-2 px-4 py-2 font-bold">عملیات</td>
           <td class="border-2 px-4 py-2 font-bold">وضعیت</td>
+          <td class="border-2 px-4 py-2 font-bold text-center">اولویت</td>
         </tr>
       </thead>
       <tbody id="list"></tbody>
@@ -70,7 +71,7 @@
 
     <div
       id="modal"
-      class="fixed inset-0 backdrop-blur-sm bg-black/40 flex justify-center items-center"
+      class="fixed inset-0 backdrop-blur-sm bg-black/40 hidden justify-center items-center"
     >
       <div
         class="flex flex-col justify-center items-center w-full max-w-md bg-white shadow-black shadow-2xl rounded-md py-7"
@@ -83,8 +84,8 @@
           <option>🔴بی اهمیت</option>
         </select>
         <div class="flex flex-row gap-7 mt-10">
-          <button class="font-bold border-2 border-green-700 bg-green-400 px-8 py-2 rounded-3xl">ثبت</button>
-          <button class="font-bold border-2 border-red-400 bg-red-300 px-8 py-2 rounded-3xl">لغو</button>
+          <button id="save" class="font-bold border-2 border-green-700 bg-green-400 px-8 py-2 rounded-3xl">ثبت</button>
+          <button id="cancle" class="font-bold border-2 border-red-400 bg-red-300 px-8 py-2 rounded-3xl">لغو</button>
         </div>
       </div>
     </div>
