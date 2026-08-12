@@ -18,6 +18,12 @@ taskId = 0;
 let tasks = [];
 let selectData = null;
 
+let priorityOrder = {
+  1: "🟢خیلی مهم",
+  2: "🔵معمولی",
+  3: "🔴بی اهمیت",
+};
+
 function tableCreater(info, index) {
   let listChild = document.createElement("tr");
   listChild.setAttribute("id", info.id);
@@ -107,18 +113,19 @@ function tableCreater(info, index) {
     }
   });
 
-let sixData = document.createElement("td");
-if(info.taskPriority){
-  sixData.textContent = info.taskPriority;
-}else{
-  sixData.textContent = "انتخاب اولویت"
-}
-sixData.className = "border-2 text-center px-4 py-2 cursor-pointer underline underline-offset-5";
-sixData.addEventListener("click", function(){
-  modal.classList.add("flex");
-  modal.classList.remove("hidden");
-  selectData = info;
-});
+  let sixData = document.createElement("td");
+  if (info.taskPriority) {
+    sixData.textContent = priorityOrder[info.taskPriority];
+  } else {
+    sixData.textContent = "انتخاب اولویت";
+  }
+  sixData.className =
+    "border-2 text-center px-4 py-2 cursor-pointer underline underline-offset-5";
+  sixData.addEventListener("click", function () {
+    modal.classList.add("flex");
+    modal.classList.remove("hidden");
+    selectData = info;
+  });
 
   listChild.appendChild(firstData);
   listChild.appendChild(secondData);
@@ -135,6 +142,11 @@ window.addEventListener("load", function () {
   if (data) {
     tasks = JSON.parse(data);
   }
+
+  tasks.sort((a, b) => {
+    return a.taskPriority - b.taskPriority;
+  });
+
   tasks.forEach(function (info, index) {
     tableCreater(info, index);
   });
@@ -260,14 +272,28 @@ function searchPart() {
   });
 }
 
-cancle.addEventListener("click", function(){
+cancle.addEventListener("click", function () {
   modal.classList.add("hidden");
   modal.classList.remove("flex");
-})
+});
 
-save.addEventListener("click", function(){
-  selectData.taskPriority = priority.value;
+save.addEventListener("click", function () {
+  selectData.taskPriority = Number(priority.value);
+  let row = document.getElementById(selectData.id);
+  let sixData = row.children[5];
+  sixData.textContent = priority.options[priority.selectedIndex].text;
+
+  tasks.sort((a, b) => {
+    return a.taskPriority - b.taskPriority;
+  });
+  let allRows = list.querySelectorAll("tr");
+  allRows.forEach((row) => {
+    row.remove();
+  });
+  tasks.forEach(function (info, index) {
+    tableCreater(info, index);
+  });
   modal.classList.add("hidden");
   modal.classList.remove("flex");
   changeItem();
-})
+});
