@@ -17,6 +17,9 @@ let cancle = document.getElementById("cancle");
 taskId = 0;
 let tasks = [];
 let selectData = null;
+let draggedTask = null;
+let draggedTaskIndex = null;
+let draggedTaskId = null;
 
 let priorityOrder = {
   1: "🟢خیلی مهم",
@@ -26,11 +29,30 @@ let priorityOrder = {
 
 function tableCreater(info, index) {
   let listChild = document.createElement("tr");
+  listChild.draggable = true;
   listChild.setAttribute("id", info.id);
   let firstData = document.createElement("td");
   firstData.textContent = index + 1;
   firstData.className = "border-2 px-4 py-2";
 
+  listChild.addEventListener("dragstart", (e) => {
+    draggedTaskId = Number(e.target.id);
+    draggedTaskIndex = tasks.findIndex((task) => task.id === draggedTaskId);
+  });
+  listChild.addEventListener("dragover", (e) => {
+    e.preventDefault();
+  });
+  listChild.addEventListener("drop", (e) => {
+    let droppedTaskId = Number(listChild.id);
+    let droppedTaskIndex = tasks.findIndex((task) => task.id === droppedTaskId);
+    draggedTask = tasks.splice(draggedTaskIndex, 1);
+    tasks.splice(droppedTaskIndex + 1, 0, draggedTask[0]);
+    list.innerHTML = "";
+    tasks.forEach((info, index) => {
+      tableCreater(info, index);
+    });
+    changeItem();
+  });
   let secondData = document.createElement("td");
   secondData.textContent = info.text;
   secondData.className = "text-center border-2 px-4 py-2";
@@ -58,6 +80,7 @@ function tableCreater(info, index) {
       secondData.className =
         "text-center border-2 px-4 py-2 text-gray-300 border-black line-through";
     } else {
+      info.complete = false;
       secondData.className = "text-center border-2 px-4 py-2 text-black none";
     }
     updateCounter();
@@ -142,10 +165,6 @@ window.addEventListener("load", function () {
   if (data) {
     tasks = JSON.parse(data);
   }
-
-  tasks.sort((a, b) => {
-    return a.taskPriority - b.taskPriority;
-  });
 
   tasks.forEach(function (info, index) {
     tableCreater(info, index);
